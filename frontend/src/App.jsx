@@ -7,7 +7,8 @@ import Footer from "./components/Footer";
 import ProtectedAdmin from "./components/ProtectedAdmin";
 import ImageCompress from "./pages/ImageCompress";
 import PageLoader from "./components/PageLoader";
-
+import RemoveBg from "./pages/RemoveBg";
+import Convert from "./pages/Convert";
 import Home from "./pages/Home";
 import Jobs from "./pages/Jobs";
 import ATS from "./pages/ATS";
@@ -50,7 +51,8 @@ export default function App() {
           <Route path="/ats" element={<ATS />} />
           <Route path="/cgpa" element={<CGPA />} />
           <Route path="/image-compress" element={<ImageCompress />} />
-
+          <Route path="/convert" element={<Convert />} />
+          <Route path="/remove-bg" element={<RemoveBg />} />
           <Route
             path="/login"
             element={

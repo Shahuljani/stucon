@@ -4,3 +4,6 @@ sqlite3
 PyPDF2
 python-docx
 google-genai
+docx2pdf
+pdf2docx
+pillow
