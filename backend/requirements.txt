@@ -7,3 +7,4 @@ google-genai
 docx2pdf
 pdf2docx
 pillow
+python-dotenv

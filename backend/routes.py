@@ -4,20 +4,30 @@ import subprocess
 from flask import request, jsonify, send_file
 from flask_cors import cross_origin
 from models import get_db
+from dotenv import load_dotenv
 
-# ✅ Gemini SDK
+# ✅ Load environment variables
+load_dotenv()
+
+# ---------------- GEMINI SETUP ---------------- #
+
 from google import genai
 from google.genai import types
 
-# 🔐 Gemini API Key
-client = genai.Client(
-    api_key="AIzaSyC7x7Q5XZefh_GdNQmrwcNoRTMkRpHeYj4"
-)
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+
+if not GEMINI_API_KEY:
+    raise ValueError("GEMINI_API_KEY not found in .env file")
+
+client = genai.Client(api_key=GEMINI_API_KEY)
+
+# ---------------- UPLOAD FOLDER ---------------- #
 
 UPLOAD_FOLDER = "temp_uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 # ---------------- IMAGE / BG LIBRARIES ---------------- #
+
 from PIL import Image
 from rembg import remove
 from io import BytesIO
@@ -140,7 +150,6 @@ Respond in clean bullet points.
         file.save(input_path)
 
         try:
-            # ✅ LibreOffice accurate conversion
             subprocess.run(
                 [
                     r"C:\Program Files\LibreOffice\program\soffice.exe",
