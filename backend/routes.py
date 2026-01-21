@@ -184,7 +184,7 @@ Respond in clean bullet points.
     def remove_background():
 
         if "image" not in request.files:
-            return jsonify({"error": "No image uploaded"}), 400
+            return jsonify({"error": "No image uploaded."}), 400
 
         file = request.files["image"]
         ext = file.filename.split(".")[-1].lower()
